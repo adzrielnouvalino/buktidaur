@@ -80,18 +80,18 @@ const NAV_ITEMS: NavItem[] = [
     roles: ['REGULATOR', 'DAUR_ULANG', 'BRAND'],
   },
   {
-    code: 'F9',
-    label: 'Matching Pemasok',
-    to: '/matching',
-    match: (p) => p === '/matching' || p === '/f9',
-    roles: ['DAUR_ULANG', 'BRAND', 'REGULATOR'],
-  },
-  {
     code: 'F8',
     label: 'Simulator Penipuan',
     to: '/simulator',
     match: (p) => p === '/simulator' || p === '/f8',
     roles: ['REGULATOR'],
+  },
+  {
+    code: 'F9',
+    label: 'Matching Pemasok',
+    to: '/matching',
+    match: (p) => p === '/matching' || p === '/f9',
+    roles: ['DAUR_ULANG', 'BRAND', 'REGULATOR'],
   },
 ];
 
@@ -149,13 +149,18 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
       : user?.name || '';
 
   return (
-    <div className="min-h-screen bg-[#ECEFEC] p-2 sm:p-3.5">
-      <div className="mx-auto max-w-[1440px] rounded-[26px] bg-[#F8FAF8] border border-[#DFE5E0] p-3 sm:p-4 shadow-sm min-h-[calc(100vh-1.75rem)] flex flex-col lg:flex-row gap-4">
+    <div className="min-h-screen w-full bg-[#F8FAF8] p-3 sm:p-4 flex flex-col lg:flex-row gap-4">
         {/* Mobile Header */}
         <div className="flex lg:hidden items-center justify-between rounded-2xl bg-[#F1F4F1] px-4 py-3 border border-[#E3E9E4]">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="text-lg font-extrabold text-[#145338]">BuktiDaur</span>
-            <span className="text-xs text-[#6B7870]">Audit Data Daur Ulang</span>
+          <Link to="/" className="flex items-center gap-2.5 min-w-0">
+            <img
+              src="/logo-buktidaur.png"
+              alt="BuktiDaur"
+              className="h-7 w-auto object-contain select-none"
+            />
+            <span className="hidden sm:inline text-xs text-[#6B7870] truncate">
+              Audit Data Daur Ulang
+            </span>
           </Link>
           <button
             type="button"
@@ -171,14 +176,16 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
         <aside
           className={`${
             mobileOpen ? 'flex' : 'hidden'
-          } lg:flex w-full lg:w-[238px] shrink-0 flex-col justify-between rounded-[22px] bg-[#F1F4F1] border border-[#E4E9E5] p-4`}
+          } lg:flex w-full lg:w-[252px] shrink-0 flex-col justify-between rounded-[22px] bg-[#F1F4F1] border border-[#E4E9E5] p-4 lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] lg:overflow-y-auto`}
         >
           <div>
             <Link to="/" onClick={() => setMobileOpen(false)} className="block px-1.5 pt-1">
-              <div className="text-[22px] font-extrabold tracking-tight text-[#145338] leading-none">
-                BuktiDaur
-              </div>
-              <div className="mt-1 text-[11.5px] font-medium text-[#6C7870]">
+              <img
+                src="/logo-buktidaur.png"
+                alt="BuktiDaur"
+                className="h-8 w-auto object-contain select-none"
+              />
+              <div className="mt-1.5 text-[11.5px] font-medium text-[#6C7870]">
                 Audit Data Daur Ulang
               </div>
             </Link>
@@ -266,8 +273,8 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
         {/* Main Content Column */}
         <div className="flex-1 min-w-0 flex flex-col gap-3.5">
           {/* Topbar */}
-          <header className="rounded-[20px] bg-[#F1F4F1] border border-[#E4E9E5] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-            <form onSubmit={handleSearchSubmit} className="relative w-full sm:w-[290px]">
+          <header className="rounded-[20px] bg-[#F1F4F1] border border-[#E4E9E5] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <form onSubmit={handleSearchSubmit} className="relative w-full sm:w-[320px] xl:w-[380px]">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#7A877F]" />
               <input
                 type="text"
@@ -285,10 +292,11 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
                 </span>
               )}
               <span
-                className="rounded-full bg-white border border-[#E4EAE5] px-3.5 py-1 text-[11.5px] font-medium text-[#2A332D]"
+                className="rounded-full bg-white border border-[#E4EAE5] px-3 sm:px-3.5 py-1 text-[11.5px] font-medium text-[#2A332D]"
                 title="Data Simulasi & Baseline Satu Data Indonesia"
               >
-                Data Simulasi &amp; Baseline Satu Data Indonesia · {meta.totalBatches} batch
+                <span className="hidden sm:inline">Data Simulasi &amp; Baseline Satu Data Indonesia</span>
+                <span className="sm:hidden">Data Simulasi</span> · {meta.totalBatches} batch
               </span>
               <Link
                 to="/audit?tab=f1"
@@ -311,7 +319,6 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
             {children}
           </main>
         </div>
-      </div>
     </div>
   );
 }

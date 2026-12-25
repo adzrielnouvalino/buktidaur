@@ -813,7 +813,7 @@ export function TransfersPage() {
 
               {user?.role === 'TPS3R' || user?.role === 'PENGEPUL' ? (
                 <form onSubmit={handleCreateBatch} className="space-y-3">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-semibold text-[#354039] mb-1">
                         Jenis Plastik
@@ -915,7 +915,7 @@ export function TransfersPage() {
                     </select>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-semibold text-[#354039] mb-1">
                         Pihak Penerima

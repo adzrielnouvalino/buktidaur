@@ -42,3 +42,71 @@
 .animate-dash-flow {
   animation: dashFlow 1.2s linear infinite;
 }
+
+/* Subtle ambient login background animations */
+@keyframes bokehDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes bokehDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(0.94);
+  }
+}
+
+@keyframes auroraBreath {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(32px, -18px, 0) scale(1.12);
+    opacity: 0.36;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-bokeh-a {
+  animation: bokehDriftA 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bokeh-b {
+  animation: bokehDriftB 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora {
+  animation: auroraBreath 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bokeh-a,
+  .animate-bokeh-b,
+  .animate-aurora,
+  .animate-gentle-float {
+    animation: none !important;
+  }
+}
